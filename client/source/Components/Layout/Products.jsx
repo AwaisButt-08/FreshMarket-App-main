@@ -628,6 +628,7 @@ const Products = () => {
                                         <option value="kg">Kg</option>
                                         <option value="g">Gram</option>
                                         <option value="piece">Piece / Each</option>
+                                        <option value="bunch">Bunch</option>
                                         <option value="dozen">Dozen</option>
                                         <option value="liter">Liter</option>
                                         <option value="pack">Pack</option>

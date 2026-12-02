@@ -198,16 +198,41 @@ export const getProductById = async (productId, userId) => {
     return product;
 };
 
+// export const PublicFilter = (query) => {
+//     const filter = () => {
+//         isPublished: true,
+//             stockQty > 0
+//     }
+
+//     if (query.category) {
+//         const category = query.category.trim();
+
+//         if (category !== "") {
+//             filter.category = category;
+//         }
+//     }
+
+//     if (query.storeId) {
+//         if (!mongoose.Types.ObjectId.isValid(query.storeId)) {
+//             const error = new Error("Invalid storeId");
+//             error.statusCode = 400;
+//             throw error;
+//         }
+
+//         filter.storeId = new mongoose.Types.ObjectId.isValid(query.storeId);
+//     }
+//     return filter;
+// };
 export const PublicFilter = (query) => {
-    const filter = () => {
+    const filter = {
         isPublished: true,
-            stockQty > 0
-    }
+        stockQty: { $gt: 0 }
+    };
 
     if (query.category) {
         const category = query.category.trim();
 
-        if (category !== "") {
+        if (category !== '') {
             filter.category = category;
         }
     }
@@ -219,11 +244,11 @@ export const PublicFilter = (query) => {
             throw error;
         }
 
-        filter.storeId = new mongoose.Types.ObjectId.isValid(query.storeId);
+        filter.storeId = new mongoose.Types.ObjectId(query.storeId);
     }
+
     return filter;
 };
-
 
 export const listPublicProducts = async (query) => {
     const page = parsePage(query.page);
@@ -231,7 +256,7 @@ export const listPublicProducts = async (query) => {
     const skip = (page - 1) * limit;
     const filter = PublicFilter(query);
 
-    const total = await Product.countDocument(filter);
+    const total = await Product.countDocuments(filter);
     const products = await Product.find(filter)
         // populate added in 14.12
         .sort({ createdAt: -1 })  // or your documented default
@@ -287,19 +312,34 @@ export const parsePage = (page) => {
 };
 
 
+// export const toPublicProduct = (product) => {
+//     const { storeId, ...productData } = product.toObject();
+
+//     return {
+//         ...productData,
+//         store: storeId
+//             ? {
+//                 id: storeId._id,
+//                 name: storeId.name
+//             }
+//             : null
+//     };
+// };
 export const toPublicProduct = (product) => {
-    const { storeId, ...productData } = product.toObject();
+    const { _id, storeId, ...productData } = product.toObject();
 
     return {
         ...productData,
+        id: _id.toString(),
         store: storeId
             ? {
-                id: storeId._id,
+                id: storeId._id.toString(),
                 name: storeId.name
             }
             : null
     };
 };
+
 
 export const getPublicProductById = async (id) => {
     // 1. Validate product ID

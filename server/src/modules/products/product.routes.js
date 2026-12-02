@@ -53,7 +53,7 @@ router.get(
 );
 
 router.get(
-    "/products/:id",
+    "/vendor/products/:id",
     requireAuth,
     requireRole("vendor"),
     validateObjectId,
@@ -73,7 +73,7 @@ router.get(
     }
 );
 
-router.patch("/products/:id", requireAuth, requireRole("vendor"), validateUpdateProduct, assertProductOwner, async (req, res, next) => {
+router.patch("/vendor/products/:id", requireAuth, requireRole("vendor"), validateUpdateProduct, assertProductOwner, async (req, res, next) => {
     try {
         const response = await updateProduct(req.params.id, req.user.id, req.body);
 
@@ -82,7 +82,7 @@ router.patch("/products/:id", requireAuth, requireRole("vendor"), validateUpdate
         next(error);
     }
 });
-router.delete("/products/:id", requireAuth, requireRole("vendor"), validateObjectId, assertProductOwner, async (req, res, next) => {
+router.delete("/vendor/products/:id", requireAuth, requireRole("vendor"), validateObjectId, assertProductOwner, async (req, res, next) => {
     try {
         const response = await deleteProduct(req.params.id, req.user.id);
 
@@ -95,7 +95,7 @@ router.delete("/products/:id", requireAuth, requireRole("vendor"), validateObjec
 console.log("Product routes file loaded");
 
 router.post(
-    "/products/:id/image",
+    "/vendor/products/:id/image",
     requireAuth,
     requireRole("vendor"),
     assertProductOwner,
@@ -118,7 +118,9 @@ router.post(
     }
 );
 
-router.get('/',async(req,res,next)=>{
+
+
+router.get('/products',async(req,res,next)=>{
     try {
         const response = await listPublicProducts(req.query);
 
@@ -128,8 +130,9 @@ router.get('/',async(req,res,next)=>{
     }
 });
 
-router.get('/:id', async (req, res, next) => {
+router.get('/products/:id', async (req, res, next) => {
     try {
+        console.log("PRODUCT ID RECEIVED:", req.params.id);
         const response = await getPublicProductById(req.params.id);
 
         return res.status(200).json(response);

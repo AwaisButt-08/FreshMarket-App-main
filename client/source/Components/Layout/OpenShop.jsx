@@ -34,6 +34,8 @@ const OpenShop = () => {
         e.preventDefault();
         const validate = validateForm();
 
+        console.log("Error message")
+
         if (!validate) {
             return;
         }
