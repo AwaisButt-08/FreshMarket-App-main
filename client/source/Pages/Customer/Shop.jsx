@@ -179,7 +179,7 @@
 import { useEffect, useState } from 'react';
 import { getProducts } from '../../Api/product';
 import Categories from '../../constants/Categories.js';
-import ProductCard from '../../Components/Product/PRoductCard';
+import ProductCard from '../../Components/Product/ProductCard.jsx';
 import freshFruits from '../../../public/fresh-fruits.jpg';
 import Navbar from '../../Components/Navbar.jsx';
 import { MdRefresh } from "react-icons/md";

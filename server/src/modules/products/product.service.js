@@ -68,21 +68,45 @@ export const listVendorProducts = async (userId) => {
     };
 };
 
-export const updateProduct = async (id, userId, body) => {
-    const product = await Product.findByIdAndUpdate(
-        id,
-        { $set: body },
+// export const updateProduct = async (id, userId, body) => {
+//     const product = await Product.findByIdAndUpdate(
+//         id,
+//         { $set: body },
+//         { new: true, runValidators: true }
+//     );
+
+//     if (!product) {
+//         const error = new Error("Product does not exist");
+//         error.status = 404;
+//         throw error;
+//     }
+
+//     return product;
+// };
+export const updateProduct = async (productId, userId, data) => {
+    // const product = await Product.findById(productId);
+     const product = await Product.findByIdAndUpdate(
+        productId,
+        { $set: data },
         { new: true, runValidators: true }
     );
 
+
     if (!product) {
-        const error = new Error("Product does not exist");
+        const error = new Error("Product not found");
         error.status = 404;
         throw error;
     }
 
+    if (data.isPublished !== undefined) {
+        product.isPublished = data.isPublished;
+    }
+
+    await product.save();
+
     return product;
 };
+
 
 export const deleteProduct = async (id, userId) => {
     const product = await Product.findByIdAndDelete(id);

@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getProduct } from '../../Api/product';
 
 const ProductDetail = () => {
+    
     const { productId } = useParams();
 
     const [product, setProduct] = useState(null);
@@ -19,6 +20,7 @@ const ProductDetail = () => {
             setNotFound(false);
 
             const data = await getProduct(productId);
+            
 
             setProduct(data);
         } catch (err) {
@@ -63,7 +65,7 @@ const ProductDetail = () => {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
                 <div className="text-center">
-                    <div className="w-12 h-12 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                    <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
                     <p className="mt-4 text-gray-600">Loading product...</p>
                 </div>
             </div>
@@ -85,7 +87,7 @@ const ProductDetail = () => {
 
                     <Link
                         to="/shop"
-                        className="inline-block mt-6 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
+                        className="inline-block mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
                     >
                         ← Back to shop
                     </Link>
@@ -109,14 +111,14 @@ const ProductDetail = () => {
 
                     <button
                         onClick={fetchProduct}
-                        className="mt-6 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition"
+                        className="mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
                     >
                         Retry
                     </button>
 
                     <Link
                         to="/shop"
-                        className="block mt-4 text-green-700 hover:underline"
+                        className="block mt-4 text-blue-700 hover:underline"
                     >
                         ← Back to shop
                     </Link>
@@ -129,14 +131,14 @@ const ProductDetail = () => {
     if (!product) return null;
 
     return (
-        <div className="min-h-screen bg-gray-50 py-10 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-blue-50 py-10 px-4 sm:px-6 lg:px-8">
 
             <div className="max-w-7xl mx-auto">
 
                 {/* Back to shop */}
                 <Link
                     to="/shop"
-                    className="inline-flex items-center text-green-700 hover:text-green-900 font-medium mb-8"
+                    className="inline-flex items-center text-blue-700 hover:text-blue-900 font-medium mb-8"
                 >
                     ← Back to shop
                 </Link>
@@ -168,7 +170,7 @@ const ProductDetail = () => {
                         <div className="flex flex-col">
 
                             {/* Category */}
-                            <span className="inline-flex w-fit bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium capitalize">
+                            <span className="inline-flex w-fit bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium capitalize">
                                 {product.category}
                             </span>
 
@@ -179,8 +181,8 @@ const ProductDetail = () => {
 
                             {/* Price */}
                             <div className="mt-5">
-                                <p className="text-3xl font-bold text-green-700">
-                                    Rs. {Number(product.price).toLocaleString()}
+                                <p className="text-3xl font-bold text-blue-700">
+                                    $ {Number(product.price).toLocaleString()}
                                     <span className="text-lg text-gray-500 font-normal">
                                         {' '}/ {product.unit}
                                     </span>
@@ -213,7 +215,7 @@ const ProductDetail = () => {
                                 <p className="text-sm font-medium text-gray-700">
                                     Availability:
                                     <span className={`ml-2 ${product.stockQty > 0
-                                        ? 'text-green-600'
+                                        ? 'text-blue-600'
                                         : 'text-red-600'
                                         }`}>
                                         {product.stockQty > 0
@@ -260,7 +262,7 @@ const ProductDetail = () => {
                             <button
                                 onClick={handleAddToCart}
                                 disabled={product.stockQty <= 0}
-                                className="mt-8 w-full bg-green-600 text-white py-4 px-6 rounded-xl font-semibold text-lg hover:bg-green-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                className="mt-8 w-full bg-blue-600 text-white py-4 px-6 rounded-xl font-semibold text-lg hover:bg-blue-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                             >
                                 <span>🛒</span>
                                 {product.stockQty > 0

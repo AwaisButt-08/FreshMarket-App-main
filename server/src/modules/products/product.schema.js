@@ -67,6 +67,7 @@ export const validateUpdateProduct = (req, res, next) => {
     const allowedFields = [
         "name",
         "description",
+        "category",
         "price",
         "unit",
         "weightOrQuantity",
@@ -75,7 +76,7 @@ export const validateUpdateProduct = (req, res, next) => {
         "isPublished"
     ];
 
-    const VALID_UNITS = ["kg", "litre", "each", "bunch"];
+    const VALID_UNITS = ["kg", "litre", "each", "bunch","g","ml","pack","dozen"];
 
     // Check body
     if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -132,13 +133,18 @@ export const validateUpdateProduct = (req, res, next) => {
 
     // Weight or quantity validation
     if (body.weightOrQuantity !== undefined) {
-        if (
-            typeof body.weightOrQuantity !== "string" ||
-            body.weightOrQuantity.trim() === ""
-        ) {
-            errors.push("Weight or quantity must be a non-empty string");
-        }
+    if (
+        (typeof body.weightOrQuantity !== "string" &&
+         typeof body.weightOrQuantity !== "number") ||
+        body.weightOrQuantity === "" ||
+        (typeof body.weightOrQuantity === "string" &&
+         body.weightOrQuantity.trim() === "") ||
+        (typeof body.weightOrQuantity === "number" &&
+         !Number.isFinite(body.weightOrQuantity))
+    ) {
+        errors.push("Weight or quantity must be a valid string or number");
     }
+}
 
     // Stock quantity validation
     if (body.stockQty !== undefined) {
@@ -178,6 +184,9 @@ export const validateUpdateProduct = (req, res, next) => {
 
 export const validateObjectId = (req, res, next) => {
     const { id } = req.params;
+
+    console.log("ID middleware received:", id);
+    console.log("Is valid:", mongoose.Types.ObjectId.isValid(id));
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
         const error = new Error("Invalid ID");

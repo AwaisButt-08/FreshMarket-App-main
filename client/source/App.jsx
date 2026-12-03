@@ -12,7 +12,7 @@ import VendorHome from './Pages/Layout/VendorHome.jsx'
 import VendorProductsPage from './Pages/Layout/VendorProductsPage.jsx'
 import VendorDashboard from './Pages/Layout/VendorDashboard.jsx'
 import VendorEditPage from './Pages/Layout/VendorEditPage.jsx'
-import ProductDetails from './Pages/Customer/ProductDetails.jsx'
+import ProductDetail from './Components/Product/ProductDetails.jsx'
 import Shop from './Pages/Customer/Shop.jsx'
 
 function App() {
@@ -32,7 +32,7 @@ function App() {
       <Route  path="/Vdashboard" element={<VendorDashboard/>} />
       <Route  path="/vendor/products" element={<VendorProductsPage/>} />
       <Route  path="/edit-product/:id" element={<VendorEditPage/>} />
-      <Route  path="/shop/:productId" element={<ProductDetails/>} />
+      <Route  path="/shop/:productId" element={<ProductDetail/>} />
       <Route  path="/shop" element={<Shop/>} />
       
 

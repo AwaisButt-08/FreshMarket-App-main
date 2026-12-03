@@ -28,7 +28,7 @@ export const createStore = async (formData,accessToken) => {
     return result;
 };
 
-export const getMyStore = async () => {
+export const getMyStore = async (accessToken) => {
     const response = await fetch(
         `${import.meta.env.VITE_API_URL}/api/stores/me`,
         {
@@ -52,7 +52,7 @@ export const getMyStore = async () => {
     return result;
 };
 
-export const updateStore = async (storeId, data) => {
+export const updateStore = async (storeId, data, accessToken) => {
     const response = await fetch(`http://localhost:5000/api/stores/${storeId}`, {
         method: "PATCH",
         headers: {

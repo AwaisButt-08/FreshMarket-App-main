@@ -47,7 +47,7 @@ const OpenShop = () => {
 
             if (response) {
 
-                const store = await getMyStore();
+                const store = await getMyStore(accessToken);
 
                 navigate('/vendor');
             }

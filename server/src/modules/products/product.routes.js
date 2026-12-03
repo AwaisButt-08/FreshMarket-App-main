@@ -58,6 +58,7 @@ router.get(
     requireRole("vendor"),
     validateObjectId,
     async (req, res, next) => {
+        console.log("GET PRODUCT ROUTE HIT:", req.params.id);
         try {
             const product = await getProductById(
                 req.params.id,

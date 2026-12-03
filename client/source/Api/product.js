@@ -78,7 +78,7 @@ export const updateProductImage = async (
     formData.append("image", file);
 
     const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/products/${productId}/image`,
+        `${import.meta.env.VITE_API_URL}/api/vendor/products/${productId}/image`,
         {
             method: "POST",
             headers: {
@@ -107,7 +107,7 @@ export const updateProductImage = async (
 
 export const getProductById = async (productId, accessToken) => {
     const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/products/${productId}`,
+        `${import.meta.env.VITE_API_URL}/api/vendor/products/${productId}`,
         {
             method: "GET",
             headers: {
@@ -132,7 +132,7 @@ export const getProductById = async (productId, accessToken) => {
 
 export const updateProduct = async (productId, data, accessToken) => {
     const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/products/${productId}`,
+        `${import.meta.env.VITE_API_URL}/api/vendor/products/${productId}`,
         {
             method: "PATCH",
             headers: {
@@ -176,12 +176,20 @@ export const getProducts = async (params) => {
 
 
 export const getProduct = async(id)=>{
+   
+    
     const response = await fetch(`${import.meta.env.VITE_API_URL}/api/products/${id}`);
+    
 
     const result = await response.json();
 
+    
+
     if(!response.ok){
-        throw new Error(result.message || "Cannot fecth product")
+        const error = new Error(result.message || "Cannot fetch product");
+        error.status = response.status;
+        throw error;
+
     }
 
     return result;

@@ -52,7 +52,10 @@ export const validateCreateStore = (body) => {
 };
 
 export const validateUpdateStore = (body) => {
+
     const errors = [];
+
+    const allowedFields = ["name", "description", "address", "logoUrl", "slug"];
 
     const { name, description, address, logoUrl,slug } = body;
 

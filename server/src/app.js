@@ -44,6 +44,15 @@ app.get("/health",(req,res)=>{
 app.use('/api/auth', authRoutes)
 app.use('/api/stores/',storeRoutes)
 app.use('/api',productRoutes)
+app.use((err, req, res, next) => {
+    console.log("ERROR MESSAGE:", err.message);
+    console.log("ERROR DETAILS:", err.details);
+    console.log("ERROR STATUS:", err.status);
+    res.status(err.status || 500).json({
+        message: err.message || "Internal server error",
+        errors: err.errors || [],
+    });
+});
 // app.get("/health",(req,res)=>{
 //     res.status(200).json({
 //         message: "OK!"
